@@ -38,4 +38,9 @@ Duplicate submissions occur frequently across webhook retries, double-clicks, an
 2. **Free Email Domain Website False Positives**: Without explicit guarding, a lead like `doc.rahul99@gmail.com` could pass website checks if the enricher checked `gmail.com` as the company website. Enrichment explicitly skips HTTP website checks when the inferred domain is a free email provider and `company_domain` is null, keeping such leads accurately in `NEEDS_REVIEW`.
 
 ---
+## 4. What I Would Harden Next (With 2 Additional Weeks)
 
+1. **Persistent Distributed Queue**: Replace in-process `asyncio.create_task` batch jobs with a durable worker queue (e.g., Redis/ARQ or Postgres-backed `SKIP LOCKED` job table) so in-flight CSV batches survive container restarts on free-tier dynos.
+2. **DNS Rebinding TOCTOU Mitigation**: Pin the validated resolved IP at connection time via a custom `httpx` transport/socket hook rather than relying solely on pre-flight DNS checks.
+3. **Outbound Webhook Signing & Exponential Retry Worker**: Sign outbound payloads with `HMAC-SHA256` (`X-LeadPulse-Signature`) and schedule automatic background retries with backoff for transient `5xx` webhook failures.
+4. **Alembic Migrations & Multi-Provider LLM Fallback**: Add Alembic schema migrations and automatic fallback to Groq/OpenRouter when Gemini returns sustained `429` quota exhaustion.
