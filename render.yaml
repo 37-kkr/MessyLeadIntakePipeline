@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: leadpulse-triage-pipeline
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DATABASE_URL
+        sync: false
+      - key: DEFAULT_WEBHOOK_URL
+        sync: false
