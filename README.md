@@ -4,13 +4,13 @@ Standalone B2B lead intake, structured LLM extraction, live DNS/MX & website ver
 
 ## Live Deployment
 
-- **Live App URL**: `<DEPLOYED_URL_HERE>` *(deploy directly via `render.yaml` or `Dockerfile` on Render / Railway)*
+- **Live App URL**: `https://leadpulse-triage-pipeline-hkyv.onrender.com/` *(deploy directly via `render.yaml` or `Dockerfile` on Render / Railway)*
 - **Open Access**: No login or signup screen. Opening the root URL loads the intake & triage dashboard directly, and `POST /api/ingest` accepts unauthenticated requests.
 
 ## Quick Webhook Test (`curl`)
 
 ```bash
-curl -X POST "https://YOUR_LIVE_APP_URL/api/ingest" \
+curl -X POST "https://https://leadpulse-triage-pipeline-hkyv.onrender.com//api/ingest" \
   -H "Content-Type: application/json" \
   -d '{
     "source": "email",
